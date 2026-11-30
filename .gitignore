@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.model-cache/
+.verification/
+.d3/
+__pycache__/
+docs

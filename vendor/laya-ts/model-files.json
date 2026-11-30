@@ -1,0 +1,74 @@
+[
+  {
+    "type": "file",
+    "oid": "dee304f9f1a942a8163cd82ba104051d5acc861f",
+    "size": 1624,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "c3d89e82ad41130528b097146c85c6d32bbf4369",
+    "size": 2238,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "d1c1026376c2cc28b7ebb24bb15ed9c9626d76a2",
+    "size": 2946172,
+    "lfs": {
+      "oid": "bf145fe2efd337f60a9f2301fb058e0af3be73a79e1fc5805c60fcb5b3fe0646",
+      "size": 2946172,
+      "pointerSize": 132
+    },
+    "xetHash": "ed2d5a981d4df20069003e355b758d6b73ef811e6ed10fc467be64aa8297604c",
+    "path": "encoder.onnx"
+  },
+  {
+    "type": "file",
+    "oid": "f0be1629089188bfc9d9109bedaf639464fb2e04",
+    "size": 421007360,
+    "lfs": {
+      "oid": "42e9a806de399813867388238ca45f171bf3e56b5478e05ee342752839188264",
+      "size": 421007360,
+      "pointerSize": 134
+    },
+    "xetHash": "81011baae51a1f2f4b29a89a2b8b691a7aba7074b57ff4f0d1036c3664d45af9",
+    "path": "encoder.onnx.data"
+  },
+  {
+    "type": "file",
+    "oid": "382518496dfb0529e096b111d3193bd9696c320f",
+    "size": 210927,
+    "lfs": {
+      "oid": "15c7de3da7b8e36882da2d1fab03ccaae9239d06000fd12b6e4c8ea50f3abc88",
+      "size": 210927,
+      "pointerSize": 131
+    },
+    "xetHash": "915d1d0067b17fa59f2df204495c9430c2388960c72608e32ce8dd12a18607d8",
+    "path": "head.onnx"
+  },
+  {
+    "type": "file",
+    "oid": "31907a12ada8e6af77f10bbda51487d6056a52bd",
+    "size": 38804480,
+    "lfs": {
+      "oid": "e7b6c6c95652ff8b1d2270de4ea1684a73af5439379e82fb164fe3101af9b9c7",
+      "size": 38804480,
+      "pointerSize": 133
+    },
+    "xetHash": "1933f5da6fc1a3e2febdb6532cc8a08b4ba2e53001cee5da52c9b9e8f7ce9651",
+    "path": "head.onnx.data"
+  },
+  {
+    "type": "file",
+    "oid": "5f0e1d5f2366fe8ba2ff330dffaeed53b469e97e",
+    "size": 847,
+    "path": "rl_agent_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "2f4d8583e507b7466d2490e2d6c045647a822698",
+    "size": 3583228,
+    "path": "tokenizer.json"
+  }
+]

@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --surface: #f8f9fc;
+  --field: #fff;
+  --text: #141b29;
+  --muted: #4d576b;
+  --border: #788498;
+  --line: #d4dbe7;
+  --accent: #2759cd;
+  --on-accent: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #151923;
+    --field: #1d2330;
+    --text: #f0f4ff;
+    --muted: #bac3d6;
+    --border: #737f95;
+    --line: #394354;
+    --accent: #a6bfff;
+    --on-accent: #101a2f;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  width: 360px;
+  margin: 0;
+  padding: 1.125rem;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.875rem/1.45 system-ui, sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--line);
+  margin-block-end: 1rem;
+}
+h1 { margin: 0; font-size: 1.125rem; }
+label { display: block; font-weight: 650; }
+p { margin-block: 0.375rem 0.625rem; }
+.hint, #gpu-status { color: var(--muted); }
+label[for="noise-topics"] { margin-block-start: 0.875rem; }
+textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 4rem;
+  max-block-size: 14rem;
+  resize: vertical;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+  background: var(--field);
+  color: var(--text);
+}
+button {
+  min-block-size: 2.65rem;
+  margin-block-start: 0.625rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: default; }
+.power-button {
+  margin: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+.power-button:not([aria-disabled="true"]):hover { background: var(--field); }
+.power-button:not([aria-disabled="true"]):active { background: var(--line); }
+.power-button[aria-disabled="true"] { opacity: 0.65; cursor: wait; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#save-status:empty, #test-result:empty { margin: 0; }
+footer {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 0.875rem;
+  padding-block-start: 0.375rem;
+}
+summary { width: fit-content; color: var(--accent); cursor: pointer; }
+#test-form { margin-block-start: 0.625rem; }
+#sample { margin-block-start: 0.25rem; }

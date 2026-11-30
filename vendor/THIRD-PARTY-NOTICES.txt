@@ -1,0 +1,13 @@
+X-LockIn 1.1.0 — third-party runtime and model notices
+
+Laya TypeScript runtime: NandhaKishorM/laya, revision b1d656952f0f9581ea691a70cb6f38abf3eb13a9.
+https://github.com/NandhaKishorM/laya
+Apache-2.0; see LAYA-LICENSE.txt. Generic loaders are replaced by extension-owned loader/provider shims; core tokenization and typed-decision decoding are upstream.
+
+Laya q4 model data: Steven10429/laya-typed-decisions-webgpu-q4, revision 7cabf76b9b6ef9e063a08ef95aaaeadff4e03c1a.
+https://huggingface.co/Steven10429/laya-typed-decisions-webgpu-q4
+Community quantized export of ConvAI Innovations' Laya typed-decisions checkpoint. Apache-2.0. The model is downloaded as data only when needed; artifact SHA-256 checks are enforced.
+
+ONNX Runtime Web 1.31.1: Microsoft Corporation.
+https://github.com/microsoft/onnxruntime
+MIT; see ORT-LICENSE.txt. Executable runtime and matching WASM assets are bundled locally.

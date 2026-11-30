@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./popup.css">
+  <script type="module" src="./popup.ts"></script>
+  <title>X-LockIn</title>
+</head>
+<body>
+  <header>
+    <h1>X-LockIn</h1>
+    <button id="toggle-enabled" class="power-button" type="button" aria-describedby="gpu-status" disabled>Turn off &amp; unload GPU</button>
+  </header>
+  <main>
+    <form id="topics-form" method="post">
+      <label for="topics">Topics to keep</label>
+      <p class="hint" id="topics-help">One topic per line. Add optional keywords after a colon.</p>
+      <textarea id="topics" name="topics" aria-describedby="topics-help" rows="5" required disabled placeholder="AI research: models, papers, benchmarks&#10;Photography"></textarea>
+      <label for="noise-topics">Topics to hide <span class="hint">(optional)</span></label>
+      <p class="hint" id="noise-topics-help">Use the same format. Strong matches take priority and collapse as Noise.</p>
+      <textarea id="noise-topics" name="noise-topics" aria-describedby="noise-topics-help" rows="3" disabled placeholder="Celebrity gossip: rumors, influencer drama"></textarea>
+      <button id="save-topics" type="submit" disabled>Save categories</button>
+      <p id="save-status" role="status" aria-atomic="true"></p>
+    </form>
+    <footer>
+      <p id="gpu-status" role="status" aria-atomic="true">Checking D3-Lite GPU…</p>
+      <details>
+        <summary>Test a post</summary>
+        <form id="test-form" method="post" aria-label="Test a post">
+          <label for="sample">Post text</label>
+          <textarea id="sample" name="sample" rows="3" maxlength="3000" required></textarea>
+          <button id="test-post" type="submit" disabled>Classify on GPU</button>
+          <p id="test-result" role="status" aria-atomic="true"></p>
+        </form>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

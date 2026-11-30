@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X-LockIn — Advanced Settings &amp; Post Test</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <div class="studio-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="dot"></span>
+          <div>
+            <h1>X-LockIn</h1>
+            <p>Local filter settings</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" id="nav-tabs">
+          <button type="button" class="nav-btn is-active" data-tab="categories">
+            1. Categories &amp; Prompts
+          </button>
+          <button type="button" class="nav-btn" data-tab="fields">
+            2. Post State Fields &amp; Handles
+          </button>
+          <button type="button" class="nav-btn" data-tab="gating">
+            3. Match scores &amp; status
+          </button>
+          <button type="button" class="nav-btn" data-tab="sandbox">
+            4. Test a post
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span id="save-toast" class="save-toast">All settings applied</span>
+          <button type="button" id="btn-apply-options" class="apply-btn" disabled>
+            Settings Applied ✓
+          </button>
+          <button type="button" id="btn-discard-options" class="ghost-btn hidden">
+            Discard Edits
+          </button>
+          <button type="button" id="btn-reset-defaults" class="ghost-btn">
+            Reset to Defaults
+          </button>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <!-- TAB 1: Categories & Prompts -->
+        <section class="tab-panel is-active" id="tab-categories">
+          <header class="panel-header">
+            <div>
+              <h2>Content categories &amp; model instructions</h2>
+              <p>
+                Customize what counts as Signal (kept in feed) vs Noise (collapsed into 1-line Ghost Pill).
+                Descriptions and instructions are passed to the on-device Laya model. Keep topics distinct and descriptions concise.
+              </p>
+            </div>
+          </header>
+
+          <div class="card">
+            <h3>Prompt Instructions (3 Parallel Heads)</h3>
+            <div class="field-stack">
+              <label>
+                <span>Category Choice Instructions (<code>type: "choice"</code>)</span>
+                <textarea id="input-cat-instructions" rows="2"></textarea>
+              </label>
+              <label>
+                <span>Signal Gate Instructions (<code>type: "noul"</code> Yes/No)</span>
+                <textarea id="input-noul-instructions" rows="2"></textarea>
+              </label>
+              <label>
+                <span>Density Rubric Instructions (<code>type: "score"</code> 1–5)</span>
+                <textarea id="input-score-instructions" rows="2"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Taxonomy Buckets</h3>
+              <span class="muted">Keep categories distinct to reduce ambiguous matches</span>
+            </div>
+            <div id="category-list" class="category-list"></div>
+
+            <form id="add-category-form" class="add-cat-form">
+              <input type="text" id="new-cat-icon" placeholder="🧪" maxlength="4" value="📌" />
+              <input type="text" id="new-cat-label" placeholder="Category Name (e.g. Robotics)" required />
+              <input
+                type="text"
+                id="new-cat-desc"
+                placeholder="Keywords & description (e.g. humanoid robots, actuators, manipulation)"
+                required
+              />
+              <button type="submit" class="primary-btn">+ Add Bucket</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 2: State Fields & Handles -->
+        <section class="tab-panel" id="tab-fields">
+          <header class="panel-header">
+            <div>
+              <h2>Post State Fields &amp; Handle Rules</h2>
+              <p>
+                Choose which DOM fields are extracted from each tweet and passed into the local classifier's
+                <code>state</code> dictionary.
+              </p>
+            </div>
+          </header>
+
+          <div class="card">
+            <h3>Extracted DOM Fields (<code>state</code> Payload)</h3>
+            <div class="checkbox-grid" id="state-fields-grid">
+              <label class="check-card">
+                <input type="checkbox" data-field="text" />
+                <div>
+                  <strong>Main Post Text (<code>text</code>)</strong>
+                  <span>Primary tweet body copy</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-field="author" />
+                <div>
+                  <strong>Author Name &amp; Handle (<code>author</code>)</strong>
+                  <span>Helps disambiguate terse technical posts</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-field="quoted_text" />
+                <div>
+                  <strong>Quoted Tweet Text (<code>quoted_text</code>)</strong>
+                  <span>Crucial when someone QTs an arXiv paper with "Huge!"</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-field="external_link" />
+                <div>
+                  <strong>Link Card &amp; Domain (<code>external_link</code>)</strong>
+                  <span>Captures arxiv.org, github.com, reuters.com, etc.</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-field="media_context" />
+                <div>
+                  <strong>Media &amp; Alt Text (<code>media_context</code>)</strong>
+                  <span>Includes image alt descriptions, video &amp; poll flags</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-field="engagement_ratios" />
+                <div>
+                  <strong>Engagement Metrics (<code>engagement_ratios</code>)</strong>
+                  <span>Reply / Repost / Like counts</span>
+                </div>
+              </label>
+            </div>
+
+            <label class="custom-context-label">
+              <span>Custom Context Prefix (<code>user_context</code>) — optional focus goal</span>
+              <input
+                type="text"
+                id="input-custom-context"
+                placeholder="e.g., Currently researching distributed systems and LLM inference optimization"
+              />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Whitelisted Handles (Always Show · 0ms)</h3>
+              <form id="whitelist-form" class="inline-form">
+                <input type="text" id="whitelist-input" placeholder="@karpathy" />
+                <button type="submit" class="primary-btn">Add</button>
+              </form>
+              <div id="whitelist-tags" class="tag-list"></div>
+            </div>
+
+            <div class="card">
+              <h3>Muted Handles (Always Collapse · 0ms)</h3>
+              <form id="mute-form" class="inline-form">
+                <input type="text" id="mute-input" placeholder="@spambot" />
+                <button type="submit" class="ghost-btn">Mute</button>
+              </form>
+              <div id="mute-tags" class="tag-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Confidence, Math & ONNX -->
+        <section class="tab-panel" id="tab-gating">
+          <header class="panel-header">
+            <div>
+              <h2>Match thresholds &amp; classifier status</h2>
+              <p>
+                Adjust heuristic match scores, distribution clarity, and
+                multi-head fusion weights gate your timeline.
+              </p>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="row-between mb-12">
+              <div>
+                <strong>Model language: English</strong>
+                <div class="muted">
+                  This pinned Laya checkpoint is English-only. Multilingual weights are not installed.
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-multilingual" disabled />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row-between mb-12">
+              <div>
+                <strong>Show Signal Badges on Kept Posts</strong>
+                <div class="muted">
+                  Displays a minimal green category + match-score pill in the top-right corner of kept tweets.
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-signal-badges" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="slider-block">
+              <div class="row-between">
+                <span>Abstention Gate (<code>minConfidence</code>)</span>
+                <span class="mono-pill" id="val-min-conf">62%</span>
+              </div>
+              <input type="range" id="opt-min-conf" min="0.35" max="0.92" step="0.01" />
+            </div>
+
+            <div class="slider-block">
+              <div class="row-between">
+                <span>Composite Keep Threshold (<code>LockInScore</code>)</span>
+                <span class="mono-pill" id="val-lockin-thresh">56%</span>
+              </div>
+              <input type="range" id="opt-lockin-thresh" min="0.25" max="0.88" step="0.01" />
+            </div>
+
+            <div class="slider-block">
+              <label class="row-between">
+                <span>When the match is uncertain (<code>low_confidence: true</code>)</span>
+                <select id="opt-borderline" class="select-input">
+                  <option value="ghost_pill">Collapse into Ghost Pill (? Borderline)</option>
+                  <option value="keep_uncertain">Keep Visible with Amber Uncertain Badge</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Multi-Head Fusion Formula Weights</h3>
+            <p class="muted mb-12">
+              <code>LockInScore = w_cat · P(Allowed) + w_noul · P(WorthReading) + w_dens · NormalizedDensity</code>
+            </p>
+            <div class="three-col">
+              <label class="num-field">
+                <span>Choice Weight</span>
+                <input type="number" id="w-cat" min="0" max="1" step="0.05" />
+              </label>
+              <label class="num-field">
+                <span>Noul (Yes/No) Weight</span>
+                <input type="number" id="w-noul" min="0" max="1" step="0.05" />
+              </label>
+              <label class="num-field">
+                <span>Density (1–5) Weight</span>
+                <input type="number" id="w-dens" min="0" max="1" step="0.05" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Classifier status</h3>
+            <p class="muted mb-12">Laya runs locally in a dedicated worker, using its real tokenizer, encoder and decision head. The pinned q4 export is English-only; confidence thresholds may need tuning for this feed.</p>
+            <p class="muted">The model loads only for nearby uncached posts or Test post. First use downloads about 467 MB. Turning filtering off closes the worker and releases runtime model memory; disk-cached weights remain for later use.</p>
+          </div>
+        </section>
+
+        <!-- TAB 4: Live Test Sandbox -->
+        <section class="tab-panel" id="tab-sandbox">
+          <header class="panel-header">
+            <div>
+              <h2>Test a post</h2>
+              <p>
+                Paste a post or choose a sample, then click Test post to preview your draft rules.
+                Editing settings or text does not automatically run classification.
+              </p>
+            </div>
+          </header>
+
+          <div class="preset-bar" id="sandbox-presets">
+            <button type="button" class="chip-btn" data-sample="ai">🧠 AI Paper (EN)</button>
+            <button type="button" class="chip-btn" data-sample="news">🌍 Macro News (EN)</button>
+            <button type="button" class="chip-btn" data-sample="ja">🇯🇵 AI Release (JA)</button>
+            <button type="button" class="chip-btn" data-sample="es">🇪🇸 Science Study (ES)</button>
+            <button type="button" class="chip-btn" data-sample="bait">🪝 Engagement Bait</button>
+            <button type="button" class="chip-btn" data-sample="promo">📢 Crypto Shill</button>
+          </div>
+
+          <div class="sandbox-grid">
+            <div class="card">
+              <h3>Simulated Post Input (<code>state</code>)</h3>
+              <div class="field-stack">
+                <label>
+                  <span>Author</span>
+                  <input type="text" id="sb-author" value="@karpathy" />
+                </label>
+                <label>
+                  <span>Tweet Text</span>
+                  <textarea id="sb-text" rows="4">New ModernBERT-based System-1 non-autoregressive decision model achieves 33ms single-pass inference with calibrated probabilities across 100+ languages.</textarea>
+                </label>
+                <label>
+                  <span>Quoted Tweet (optional)</span>
+                  <input type="text" id="sb-quoted" placeholder="Quoted context..." />
+                </label>
+                <label>
+                  <span>External Link / Domain (optional)</span>
+                  <input type="text" id="sb-link" value="arxiv.org/abs/2501.00001" />
+                </label>
+                <button type="button" id="btn-run-sandbox" class="primary-btn">
+                  Test post
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Test result &amp; feed preview</h3>
+              <div id="sb-preview-box" class="sb-preview-box">Click Test post to preview these rules.</div>
+              <div id="sb-metrics-grid" class="sb-metrics-grid"></div>
+              <h4 class="mt-12 mb-6">Model category probabilities</h4>
+              <div id="sb-prob-bars" class="sb-prob-bars"></div>
+              <div id="sb-routing" class="sb-routing-box"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

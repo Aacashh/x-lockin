@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/NandhaKishorM/laya",
+  "revision": "b1d656952f0f9581ea691a70cb6f38abf3eb13a9",
+  "license": "Apache-2.0",
+  "upstream_files": {
+    "agent.ts": "eda9525af1fc757277e77d6df01e8eee0bacc9d53c3e2e5dc4862af30a5c8062",
+    "common.ts": "25464567fb00c7e21a4d2d27ca699cd5ef3d7b49c886c638929e17feefea43f2",
+    "dx.ts": "62081f954d7383218e864f46855fa89196d6c5140c562625e26810e9060463fd",
+    "email.ts": "ce7917f88aeafd8ffb55d9a6bded28d6738b8da17fd8ab11cce75f744a6fbf19",
+    "hooks.ts": "d785302c7871688c4657c8af83e338c3fe73741e0eca8d978bef987e0c5c7f50",
+    "index.ts": "e4a826f38bc81bac8c1955f0d312379baefaa1147e5727aa2ed24dc45618b6d7",
+    "lang.ts": "962a009311b09af6fb1e4dfd2d0f92c0744a040e7dac26275e4b191969af23ac",
+    "option-stability.ts": "a76596ef64cbd2eff1f14bb287ba2767993271b8fdaebf3696d5e0abe7e10977",
+    "predict-long.ts": "b839b9ef4c25d30fc01de1d8b8a784826762c56645d4b6d8ec16c9b0a567a05d",
+    "presets.ts": "ea5de7478530639f578a51d1bd4679b6096cdefc8acf6614529c7194bdfe19f5",
+    "providers.ts": "e4ab8fddc21201895df4d22a6e1f82250112d86f6ed7d1886d46c9be8119759e",
+    "router.ts": "207315781aa19ff8b4e0486c97d45d977abb801549ba098eaf9f80b010d9f640",
+    "shortlist.ts": "54a42f46f04f96a6f170efe0af44a4c0a883e32ff0e5589bf281bc2774ab4307",
+    "structured.ts": "67c59279f8e83b138529580dd423f91aa46d75e017af60f7405d656d7ef5b2c5",
+    "tokenizer.ts": "d590a87ab69067390d3a2919d84001baf6a4d9d33ed31e17ff708e4c5eaf67cc",
+    "_option-stability-random.ts": "b85c2a46bf1e97a82e6fdfeca7cf0067174b3f7ca13a346232a3388b1c463afd"
+  },
+  "runtime_generation": "node scripts/vendor-laya.mjs",
+  "local_changes": "Generic Agent/provider and tokenizer file/network loaders replaced by fail-fast shims. The extension injects its own verified, cancellable ONNX provider; tokenizer/sequence construction/typed decoding are upstream."
+}
