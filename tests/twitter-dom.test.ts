@@ -7,6 +7,22 @@ import {
 } from '../src/shared/defaults';
 import { createFastPathDecision } from '../src/shared/scoring';
 
+it('reads the new X timeline without names, controls or duplicate quote nodes', () => {
+  const root = document.createElement('main');
+  root.innerHTML = `<ul><li><div role="article"><a href="/user/status/123"></a>
+    <article role="none"><div dir="auto" class="truncate">Display name</div>
+    <div dir="auto" lang="en"><span>Research results</span><button>Show more</button></div>
+    </article></div></li></ul>`;
+  const adapter = new TwitterAdapter();
+  const posts = adapter.getPostElements(root);
+  expect(posts).toHaveLength(1);
+  expect(adapter.extractPostId(posts[0])).toBe('x_123');
+  expect(adapter.extractState(posts[0], DEFAULT_STATE_FIELDS)).toEqual({ text: 'Research results' });
+  posts[0].querySelector('article')!.insertAdjacentHTML('beforeend',
+    '<div role="link"><article><div dir="auto" class="whitespace-pre-wrap">Quoted text</div></article></div>');
+  expect(adapter.extractState(posts[0], DEFAULT_STATE_FIELDS)).toEqual({ text: 'Quoted text' });
+});
+
 function createMockTweetCell(opts: {
   statusId: string;
   handle: string;

@@ -18,6 +18,17 @@ import type { StateInput } from '../../laya/types';
 import type { StateFieldConfig } from '../../shared/defaults';
 import type { PlatformAdapter } from './adapter.interface';
 
+const tweets = 'article[data-testid="tweet"], div[role="article"]:has(> a[href*="/status/"])';
+const tweetBody = '[data-testid="tweetText"], article div[dir="auto"]:is([lang], .whitespace-pre-wrap)';
+
+function bodyText(node: HTMLElement): string {
+  if (!node.querySelector('button, [role="button"], br')) return node.textContent?.trim() ?? '';
+  const copy = node.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('button, [role="button"]').forEach((control) => control.remove());
+  copy.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+  return copy.textContent?.trim() ?? '';
+}
+
 function fastHash(input: string): string {
   let h = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -44,7 +55,7 @@ function nativeText(el: HTMLElement): string {
 
 export class TwitterAdapter implements PlatformAdapter {
   readonly platformId = 'twitter' as const;
-  readonly postSelector = 'article[data-testid="tweet"], div[data-testid="trend"], [data-x-lockin-news-item]';
+  readonly postSelector = tweets + ', div[data-testid="trend"], [data-x-lockin-news-item]';
 
   matchesHost(hostname: string): boolean {
     return (
@@ -63,8 +74,8 @@ export class TwitterAdapter implements PlatformAdapter {
   }
 
   getPostElements(root: ParentNode): HTMLElement[] {
-    const tweets = Array.from(
-      root.querySelectorAll<HTMLElement>('article[data-testid="tweet"]'),
+    const posts = Array.from(
+      root.querySelectorAll<HTMLElement>(tweets),
     );
     const trends = Array.from(
       root.querySelectorAll<HTMLElement>('div[data-testid="trend"]'),
@@ -86,7 +97,7 @@ export class TwitterAdapter implements PlatformAdapter {
       }
     }
 
-    return [...tweets, ...trends, ...newsCells];
+    return [...posts, ...trends, ...newsCells];
   }
 
   extractPostId(el: HTMLElement): string {
@@ -172,7 +183,7 @@ export class TwitterAdapter implements PlatformAdapter {
     readonly outerReactionText: string;
     readonly primaryAuthor: string;
   } {
-    const textNodes = Array.from(el.querySelectorAll<HTMLElement>('[data-testid="tweetText"]'));
+    const textNodes = Array.from(el.querySelectorAll<HTMLElement>(tweetBody));
     const userBlocks = Array.from(el.querySelectorAll<HTMLElement>('[data-testid="User-Name"]'));
 
     const outerAuthor = userBlocks[0]?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -180,8 +191,8 @@ export class TwitterAdapter implements PlatformAdapter {
 
     // Case 1: Both outer tweet and quoted tweet have `[data-testid="tweetText"]`
     if (textNodes.length >= 2) {
-      const outerText = textNodes[0].textContent?.trim() ?? '';
-      const quotedText = textNodes[1].textContent?.trim() ?? '';
+      const outerText = bodyText(textNodes[0]);
+      const quotedText = bodyText(textNodes[1]);
       if (quotedText) {
         return {
           isQuoteTweet: true,
@@ -196,7 +207,7 @@ export class TwitterAdapter implements PlatformAdapter {
     // (e.g. outer user quote-tweeted without adding their own text, or inside `div[role="link"]`)
     if (textNodes.length === 1) {
       const singleNode = textNodes[0];
-      const singleText = singleNode.textContent?.trim() ?? '';
+      const singleText = bodyText(singleNode);
       const insideRoleLink = Boolean(singleNode.closest('div[role="link"]'));
 
       if (userBlocks.length >= 2 && insideRoleLink) {
@@ -284,6 +295,8 @@ export class TwitterAdapter implements PlatformAdapter {
       const cardText = card?.textContent?.replace(/\s+/g, ' ').trim();
       const linkDomains: string[] = [];
       for (const anchor of el.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
+        if (/(^|\.)(x|twitter)\.com$/i.test(anchor.hostname) ||
+            anchor.closest('[data-testid="User-Name"], [data-testid="card.wrapper"], .x-lockin-ui')) continue;
         const display = anchor.textContent?.trim();
         if (display && !display.startsWith('@') && !display.includes('x.com/')) {
           linkDomains.push(display);

@@ -1,13 +1,14 @@
 {
   "name": "x-lockin",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Filter X and Reddit by topic with D3-Lite on a local NVIDIA GPU.",
+  "description": "Filter X and Reddit by topic with a local browser CPU model.",
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "models": "node scripts/fetch-cpu-models.mjs",
     "test": "vitest run"
   },
   "dependencies": {

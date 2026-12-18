@@ -1,0 +1,88 @@
+{
+  "l6": {
+    "repository": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "mode": "bert",
+    "tokens": 256,
+    "license": "Apache-2.0",
+    "files": {
+      "model.onnx": {
+        "path": "onnx/model_int8.onnx",
+        "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+      },
+      "tokenizer.json": {
+        "path": "tokenizer.json",
+        "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+      }
+    },
+    "calibration": {
+      "hide": 0.50,
+      "keep": 0.58,
+      "plainCollapse": {
+        "relaxed": 0.15,
+        "balanced": 0.19,
+        "strict": 0.30
+      },
+      "collapse": {
+        "relaxed": 0.25,
+        "balanced": 0.30,
+        "strict": 0.45
+      },
+      "feedbackSimilarity": 0.8
+    }
+  },
+  "l3": {
+    "repository": "Xenova/paraphrase-MiniLM-L3-v2",
+    "revision": "4b544e74dfc3256b2b56849ea5d7064fee1ac846",
+    "mode": "bert",
+    "tokens": 128,
+    "license": "Apache-2.0",
+    "files": {
+      "model.onnx": {
+        "path": "onnx/model_int8.onnx",
+        "sha256": "60d8afd8ecc643c07a458fe90e23a030aa29fd61e2ecfc9faf03b79b6f052319"
+      },
+      "tokenizer.json": {
+        "path": "tokenizer.json",
+        "sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+      }
+    },
+    "calibration": {
+      "hide": 0.45,
+      "keep": 0.56,
+      "collapse": {
+        "relaxed": 0.25,
+        "balanced": 0.38,
+        "strict": 0.49
+      },
+      "feedbackSimilarity": 0.8
+    }
+  },
+  "potion": {
+    "repository": "minishlab/potion-base-2M",
+    "revision": "389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da",
+    "mode": "static",
+    "tokens": 128,
+    "license": "MIT",
+    "files": {
+      "model.onnx": {
+        "path": "onnx/model.onnx",
+        "sha256": "92d4a7576de7d39055924b4d9d3979c8c3b2de272010f76f99e2ac14c7b2e5a8"
+      },
+      "tokenizer.json": {
+        "path": "tokenizer.json",
+        "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+      }
+    },
+    "calibration": {
+      "hide": 0.61,
+      "keep": 0.58,
+      "collapse": {
+        "relaxed": 0.25,
+        "balanced": 0.34,
+        "strict": 0.45
+      },
+      "feedbackSimilarity": 0.8
+    }
+  }
+}

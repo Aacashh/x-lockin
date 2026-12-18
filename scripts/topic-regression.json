@@ -1,0 +1,136 @@
+[
+  {
+    "split": "test",
+    "site": "x",
+    "rules": {
+      "topics": [],
+      "noiseTopics": [
+        {
+          "label": "AI",
+          "hints": ""
+        },
+        {
+          "label": "Movies",
+          "hints": ""
+        }
+      ]
+    },
+    "cases": [
+      [
+        "AI is everywhere",
+        "hidden"
+      ],
+      [
+        "New AI model just dropped. Try it now!",
+        "hidden"
+      ],
+      [
+        "Our team built an AI assistant that writes and reviews code in seconds.",
+        "hidden"
+      ],
+      [
+        "OpenAI released a new language model with better reasoning and lower inference costs.",
+        "hidden"
+      ],
+      [
+        "We trained a neural network to recognize objects using deep learning.",
+        "hidden"
+      ],
+      [
+        "Best movie ever",
+        "hidden"
+      ],
+      [
+        "Which movie are you watching this weekend?",
+        "hidden"
+      ],
+      [
+        "This movie changed the way I think about getting older.",
+        "hidden"
+      ],
+      [
+        "The new trailer for the superhero film just premiered in cinemas worldwide.",
+        "hidden"
+      ],
+      [
+        "The director and cast celebrated a record opening weekend at the box office.",
+        "hidden"
+      ],
+      [
+        "I paid for a train ticket and waited an hour for the next departure.",
+        "wanted"
+      ],
+      [
+        "The rainfall this week has been excellent for my garden.",
+        "wanted"
+      ],
+      [
+        "Grandmasters spent the afternoon analyzing a tricky chess opening.",
+        "wanted"
+      ],
+      [
+        "She was moving boxes from her old apartment all afternoon.",
+        "wanted"
+      ],
+      [
+        "The engineering team improved the database query planner and reduced latency.",
+        "wanted"
+      ]
+    ]
+  },
+  {
+    "split": "test",
+    "site": "reddit",
+    "rules": {
+      "topics": [
+        {
+          "label": "tech and AI",
+          "hints": ""
+        }
+      ],
+      "noiseTopics": []
+    },
+    "cases": [
+      [
+        "A new AI model can reason over long documents.",
+        "wanted"
+      ],
+      [
+        "The tech startup launched its developer platform today.",
+        "wanted"
+      ],
+      [
+        "Researchers trained a neural network to recognize images.",
+        "wanted"
+      ],
+      [
+        "The open source database engine now supports distributed transactions.",
+        "wanted"
+      ],
+      [
+        "A new graphics processor improves performance for machine learning workloads.",
+        "wanted"
+      ],
+      [
+        "The goalkeeper saved a penalty in the final minute.",
+        "distraction"
+      ],
+      [
+        "My sourdough rose overnight and the crust turned out beautifully.",
+        "distraction"
+      ],
+      [
+        "The city council approved a new park beside the river.",
+        "distraction"
+      ],
+      [
+        "We spent the weekend hiking through the mountains.",
+        "distraction"
+      ],
+      [
+        "The lead actor won an award for her performance in the drama.",
+        "distraction"
+      ]
+    ]
+  }
+]

@@ -1,43 +1,49 @@
 # X-LockIn
 
-I can’t help checking X, Reddit, or LinkedIn during my mini-breaks. I like seeing what’s happening in tech and AI, but I hate how easily I get sidetracked by posts I didn’t open the app to see. So I built X-LockIn to see if a System One model could filter my feed locally and help me get back to what I was doing.
+X-LockIn helps you stay on topic when browsing X and modern Reddit. Choose topics to keep, topics to hide, or both. The extension collapses distractions to a short bar with **Peek**.
 
-If your feed gets noisy too, feel free to use it. Pick the topics you want to see and the ones you’d rather skip. The current version runs D3-Lite on a local NVIDIA GPU and collapses posts on X and modern Reddit into a bar with a **Peek** button. On Reddit, it filters feed cards and leaves opened discussions readable.
+## Try the browser build
 
-## Start on Windows
+Use desktop Chrome 116 or later. The Web Store release is pending validation. For a local evaluation, use Node.js 22 or later and run:
 
-1. In PowerShell, run `.\Setup-D3.ps1` once. It uses [uv](https://docs.astral.sh/uv/) to set up Python 3.12, CUDA PyTorch, and the official 1.7 GB D3-Lite checkpoint in `.d3`.
-2. Run `.\Start-D3.ps1` and leave the companion running. The first visible feed batch or test starts model loading. Press Ctrl+C to stop the companion and GPU worker.
-3. Run `npm ci` and `npm run build` to rebuild the extension. In `chrome://extensions`, enable Developer mode and load `dist`. For an existing installation from that folder, click **Reload**, accept the site permissions if prompted, and refresh open X and Reddit tabs once. Upgrade the companion by stopping the previous process and running the updated `Start-D3.ps1`.
-
-The popup shows the GPU when the service is ready. If the service is unavailable, unclassified posts stay visible and nearby posts are retried.
-
-## Choose categories
-
-Enter one topic per line. Add keywords or a short description after a colon. For example
-
-```text
-AI research: papers, model releases, benchmarks
-Hiring & Jobs: engineering roles, internships
-Photography
+```sh
+npm ci
+npm run models
+npm run build
 ```
 
-Use **Topics to hide** for subjects you want collapsed as Noise. Enter one topic per line with optional keywords, such as `Football transfer rumors: unconfirmed signings, gossip`. A strong match takes priority over a topic to keep.
+Open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, and choose `dist`. Open the setup tab or use **Finish setup** in the toolbar popup. Pick topics, try a sample, and select **Start filtering**.
 
-Click **Save categories** to use both lists on X and Reddit. Expand **Test a post** to try the current drafts and see the verdict and latency.
+The built extension includes the model and runs on the browser's CPU. Once installed it can process available feed content offline. Accessing X and Reddit themselves requires their normal connections.
 
-Click **Turn off & unload GPU** to restore collapsed posts on both sites and stop the CUDA worker. The lightweight companion stays running so **Turn on filtering** can load the model back onto the GPU.
+### Preferences and feedback
 
-## Runtime and data
+Try **tech and AI** on one line in **Topics to keep** and leave **Topics to hide** blank. You can also put each topic on a separate line. Add hints after a colon to narrow a broad label.
 
-The extension sends a post's extracted text and context to `127.0.0.1:8765` on the same machine. The pinned [vllm-sr/d3-lite checkpoint](https://huggingface.co/vllm-sr/d3-lite/tree/a8d25a91ef75552803f7009d25b7bd435991abd9) uses its upstream System One choice readout for the selected topics plus Noise. Keywords are semantic hints. X-LockIn uses visible post text and context such as X quotes, Reddit subreddit names, and link previews. It processes nearby posts on visible feed tabs and caches decisions for the life of the tab.
+```text
+AI research: model releases, papers, benchmarks
+Photography: lenses, exposure, lighting
+```
 
-Setup downloads public files from Hugging Face and verifies their SHA-256 hashes. The worker checks file sizes, rechecks hashes for smaller files, and loads the checkpoint on CUDA. Inference runs offline. The worker stays resident between requests and exits when you unload the GPU.
+**Relaxed** collapses fewer posts, **Balanced** is the default, and **Strict** requires a closer match to keep topics. A complete hide label such as “Movies” matches whole words including simple singular forms such as “movie”, even in brief posts or incidental mentions. Other short or uncertain-language posts stay visible. The filter accepts sentences of four or more words when Chrome reports 100% English even with low reliability. Model failures leave unclassified posts visible.
 
-`npm test` verifies the Chrome integration, settings, and feed behavior. `npm run build` type-checks and packages the extension. The earlier Laya sources are still in `vendor/laya-ts`.
+The local All-MiniLM L6 model compares each post with the full topic, individual interests and groups of hints. With no hints it adds context for a few broad terms like tech and AI. Strong hide matches take priority. A direct keep label or comma-separated hint can rescue an otherwise off-topic post. A hide-only profile shows posts that don't match its hide topics. Feedback vectors from a different model are ignored and replaced when you next give feedback or reset personalization.
 
-## Future work
+In **Preferences**, check **Leave opened X posts and replies unfiltered** and save to read a thread without filtering. This applies across X tabs. The default keeps filtering enabled on thread pages. Returning to the timeline restores previous decisions. Up to 1,000 model decisions are shared across tabs for the browser session, including after the extension service worker sleeps. Edited text, model changes, different topics, strength or feedback trigger fresh decisions.
 
-I’m working on integrating smaller, more efficient models that can filter posts on a CPU. I might even train one myself for this use case if I can get it to recognize the topics I care about and run fast enough during a quick scroll.
+Use **More like this** or **Less like this** on a post to correct the current decision and influence similar close calls. **Undo** reverses the current feedback. **Reset personalization** clears saved feedback from both sites. Peek is temporary. The toolbar popup has a global pause and a switch for each site.
 
-Once I have a small model that does the job, I plan to improve the existing Reddit support and add LinkedIn filtering in future updates.
+An update installed under the same Chrome extension ID retains preferences. To move this build's preferences between installation IDs, use **Export preferences**, then **Import preferences** and **Save preferences** in the new installation. Users coming from the Windows GPU companion can close its PowerShell window with Ctrl+C. Chrome no longer needs it.
+
+## Developer verification
+
+- `npm test` checks the filter, message boundaries, preferences, and feed integration.
+- `npm run build` checks TypeScript and packages one model, with its pinned revision, notices, and ONNX Runtime Web.
+- `npm run models -- l6 l3 potion` fetches and verifies all comparison candidates. Build a candidate by setting `X_LOCKIN_MODEL` to its name.
+- `node scripts/check-cpu-browser.mjs --integration --screenshot` runs CPU inference on a fresh Chrome profile, exercises X and Reddit fixtures, and writes measurements and a screenshot under `.model-cache/browser/`. Set `CHROME_BIN` if Chrome is outside the default location.
+- `python scripts/package-extension.py` makes a reproducible evaluation ZIP from `dist` in `.model-cache/release/`. See [release validation](RELEASE_VALIDATION.md) for the production gates.
+- The [reranker pilot](scripts/reranker/README.md) covers Windows Colab training, a separate Chrome build and native Rust/C++ validation.
+
+D3-Lite and the old Laya integration remain available for developer comparisons. The store build uses the browser CPU integration.
+
+[Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/Aacashh/x-lockin/issues)

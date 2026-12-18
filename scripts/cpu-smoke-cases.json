@@ -1,0 +1,134 @@
+[
+  [
+    "calibration",
+    "x",
+    "AI research",
+    "model releases, papers, benchmarks",
+    "Celebrity gossip",
+    "unconfirmed breakups, influencer drama",
+    [
+      [
+        "Researchers published an open-source coding model and compared it against three benchmark suites.",
+        "wanted"
+      ],
+      [
+        "A movie star's alleged breakup was all over the tabloids this morning.",
+        "hidden"
+      ],
+      [
+        "Banana bread with walnuts works best when you let it cool for twenty minutes.",
+        "distraction"
+      ],
+      [
+        "The latest match report includes a lineup change and a dramatic late goal.",
+        "distraction"
+      ],
+      [
+        "This week's AI paper compares benchmark contamination across competing language models.",
+        "wanted"
+      ],
+      [
+        "I saw an actor at a conference where researchers compared language model benchmark scores.",
+        "wanted"
+      ]
+    ]
+  ],
+  [
+    "calibration",
+    "reddit",
+    "Photography",
+    "lenses, lighting, exposure",
+    "Photography gear rumors",
+    "leaked gear specs, unconfirmed release dates",
+    [
+      [
+        "How do I expose a night portrait with a manual flash and fifty millimeter lens?",
+        "wanted"
+      ],
+      [
+        "Rumor roundup says a new mirrorless camera will ship in August, but the specs are unconfirmed.",
+        "hidden"
+      ],
+      [
+        "A study compared mortgage rates in six metropolitan areas last year.",
+        "distraction"
+      ],
+      [
+        "Aperture is the name of the pub where the team watched the football game.",
+        "distraction"
+      ],
+      [
+        "Here are side-by-side photos shot at different apertures to compare background blur.",
+        "wanted"
+      ]
+    ]
+  ],
+  [
+    "test",
+    "x",
+    "Birdwatching",
+    "bird identification, migration, binoculars",
+    "Birdwatching gear rumors",
+    "unconfirmed binocular releases",
+    [
+      [
+        "We spotted a black-throated blue warbler migrating through the park at dawn.",
+        "wanted"
+      ],
+      [
+        "I compared the binoculars after identifying three warbler species on the trail.",
+        "wanted"
+      ],
+      [
+        "A leaked catalog allegedly reveals new birdwatching binoculars and their release date.",
+        "hidden"
+      ],
+      [
+        "The developer shipped a new database engine with faster write throughput.",
+        "distraction"
+      ],
+      [
+        "The Blues beat the Northside Falcons and qualified for the city basketball finals.",
+        "distraction"
+      ],
+      [
+        "The menu adds a roast chicken sandwich with celery and mayonnaise.",
+        "distraction"
+      ]
+    ]
+  ],
+  [
+    "test",
+    "reddit",
+    "Bread baking",
+    "sourdough, dough fermentation, kneading",
+    "Baking affiliate promotions",
+    "coupon codes, sponsored oven promotions",
+    [
+      [
+        "I adjusted the hydration of my sourdough dough to get a more open crumb.",
+        "wanted"
+      ],
+      [
+        "The starter rose overnight, so I kneaded the dough this morning before baking.",
+        "wanted"
+      ],
+      [
+        "Use my sponsored coupon for this baking oven and shop through my affiliate link.",
+        "hidden"
+      ],
+      [
+        "The subway schedule changes next weekend for planned track maintenance.",
+        "distraction"
+      ],
+      [
+        "The politician called the proposal half-baked during a televised debate.",
+        "distraction"
+      ],
+      [
+        "We brewed a batch of coffee using colder water and a finer grind this morning.",
+        "distraction"
+      ]
+    ]
+  ]
+]

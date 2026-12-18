@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../popup/popup.css"><script type="module" src="./preferences.ts"></script>
+  <title>X-LockIn preferences</title>
+</head>
+<body class="settings">
+  <header><h1 id="heading">X-LockIn preferences</h1>
+    <p>Choose what to see on X and Reddit. X-LockIn reads nearby English posts and compares them with your topics on this device. Post text stays in memory. Preferences and feedback vectors are saved locally.</p>
+  </header>
+  <main>
+    <form id="rules">
+      <div class="topic-fields">
+        <div><label for="keep">Topics to keep</label>
+          <textarea id="keep" rows="6" spellcheck="false" aria-describedby="topic-help" placeholder="Photography: lenses, lighting, editing"></textarea></div>
+        <div><label for="hide">Topics to hide</label>
+          <textarea id="hide" rows="6" spellcheck="false" aria-describedby="topic-help" placeholder="Celebrity gossip: rumors, influencer drama"></textarea></div>
+      </div>
+      <p id="topic-help">Try “tech and AI” or enter one topic per line. Add hints after a colon for more detail. Strong hide matches take priority.</p>
+      <label class="thread-setting"><input id="skip-opened-tweets" type="checkbox"> Leave opened X posts and replies unfiltered</label>
+      <button class="primary" type="submit" id="save" disabled>Save preferences</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Test a post</h2>
+      <form id="preview">
+        <label for="sample">Sample post text</label>
+        <textarea id="sample" rows="3" maxlength="3000" required>Researchers released an open-source language model with results from three new benchmarks.</textarea>
+        <button id="test" type="submit" disabled>Test current topics</button>
+        <p id="result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section aria-labelledby="data-heading">
+      <h2 id="data-heading">Local data</h2>
+      <button type="button" id="export" disabled>Export preferences</button>
+      <button type="button" id="import" disabled>Import preferences</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button type="button" id="reset" disabled>Reset personalization</button>
+      <p id="data-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -55,3 +55,12 @@ export function parseTopics(text: string, allowEmpty = false): Topic[] {
     return { label, hints: hints.join(':') };
   }), allowEmpty);
 }
+
+export function validateTopicRules(value: unknown): TopicRules {
+  if (!value || typeof value !== 'object') throw new Error('Expected topic preferences.');
+  const rules = value as Partial<TopicRules>;
+  const topics = validateTopics(rules.topics, true);
+  const noiseTopics = validateTopics(rules.noiseTopics, true);
+  if (!topics.length && !noiseTopics.length) throw new Error('Add a topic to keep or hide.');
+  return { topics, noiseTopics };
+}

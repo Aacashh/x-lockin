@@ -1,93 +1,38 @@
 :root {
   color-scheme: light dark;
-  --surface: #f8f9fc;
-  --field: #fff;
-  --text: #141b29;
-  --muted: #4d576b;
-  --border: #788498;
-  --line: #d4dbe7;
-  --accent: #2759cd;
-  --on-accent: #fff;
+  font: 15px/1.55 system-ui, sans-serif;
+  background: light-dark(#f6f5ee, #171b1b);
+  color: light-dark(#1b2c29, #e9eee8);
+  --panel: light-dark(#fffef7, #222a28);
+  --border: light-dark(#d0d8cc, #52625a);
+  --accent: light-dark(#155c4a, #aee0c6);
+  --on-accent: light-dark(#fff, #12382d);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #151923;
-    --field: #1d2330;
-    --text: #f0f4ff;
-    --muted: #bac3d6;
-    --border: #737f95;
-    --line: #394354;
-    --accent: #a6bfff;
-    --on-accent: #101a2f;
-  }
-}
-
 * { box-sizing: border-box; }
-body {
-  width: 360px;
-  margin: 0;
-  padding: 1.125rem;
-  background: var(--surface);
-  color: var(--text);
-  font: 0.875rem/1.45 system-ui, sans-serif;
-}
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block-end: 0.75rem;
-  border-block-end: 1px solid var(--line);
-  margin-block-end: 1rem;
-}
-h1 { margin: 0; font-size: 1.125rem; }
-label { display: block; font-weight: 650; }
-p { margin-block: 0.375rem 0.625rem; }
-.hint, #gpu-status { color: var(--muted); }
-label[for="noise-topics"] { margin-block-start: 0.875rem; }
-textarea {
-  display: block;
-  inline-size: 100%;
-  min-block-size: 4rem;
-  max-block-size: 14rem;
-  resize: vertical;
-  padding: 0.625rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  font: inherit;
-  background: var(--field);
-  color: var(--text);
-}
-button {
-  min-block-size: 2.65rem;
-  margin-block-start: 0.625rem;
-  padding-inline: 0.875rem;
-  border: 0;
-  border-radius: 0.45rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-button:disabled { opacity: 0.55; cursor: default; }
-.power-button {
-  margin: 0;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-}
-.power-button:not([aria-disabled="true"]):hover { background: var(--field); }
-.power-button:not([aria-disabled="true"]):active { background: var(--line); }
-.power-button[aria-disabled="true"] { opacity: 0.65; cursor: wait; }
+body { margin: 0; }
+.popup { width: 330px; padding: 18px; }
+.settings { max-width: 770px; margin-inline: auto; padding: clamp(16px, 5vw, 44px); }
+h1, h2, p { margin: 0 0 .65em; }
+h1 { font-size: 1.65rem; letter-spacing: -.035em; }
+h2 { font-size: 1.1rem; }
+header { padding-bottom: 8px; }
+fieldset, section, .site-controls, .settings #rules { border: 1px solid var(--border); border-radius: 12px; background: var(--panel); padding: 12px; margin: 0 0 12px; }
+.settings section, .settings #rules { padding: clamp(12px, 3vw, 22px); }
+.thread-setting { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
+.thread-setting input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+fieldset { display: flex; gap: 8px; justify-content: space-between; }
+.site-controls label { display: flex; align-items: center; justify-content: space-between; }
+.site-controls label + label { margin-top: 8px; }
+button, textarea { font: inherit; color: inherit; border: 1px solid var(--border); background: var(--panel); border-radius: 7px; }
+button { padding: 6px 12px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 650; }
+.popup .primary { width: 100%; }
+.popup footer { margin-top: 12px; }
+textarea { display: block; resize: vertical; width: 100%; padding: 8px; margin: 4px 0 10px; }
+.topic-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 12px; }
+a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#save-status:empty, #test-result:empty { margin: 0; }
-footer {
-  border-block-start: 1px solid var(--line);
-  margin-block-start: 0.875rem;
-  padding-block-start: 0.375rem;
-}
-summary { width: fit-content; color: var(--accent); cursor: pointer; }
-#test-form { margin-block-start: 0.625rem; }
-#sample { margin-block-start: 0.25rem; }
+[hidden], fieldset[hidden] { display: none !important; }
+#topic-help, #counts, #status { font-size: .9rem; }
+[role="status"]:empty { display: none; }

@@ -1,0 +1,13 @@
+X-LockIn CPU model candidates
+
+Xenova/all-MiniLM-L6-v2 and Xenova/paraphrase-MiniLM-L3-v2 include converted
+weights and tokenizer files from their respective Sentence Transformers
+models. Both are distributed under Apache License 2.0 (apache-2.0.txt).
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2
+
+The upstream model card identifies minishlab/potion-base-2M as MIT-licensed.
+https://huggingface.co/minishlab/potion-base-2M
+
+The selected model repository and exact revision are in config.json.
+ONNX Runtime Web is distributed under its accompanying license.

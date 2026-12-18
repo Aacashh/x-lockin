@@ -26,6 +26,11 @@ function mergeSettings(raw: Partial<LockInSettings> | undefined): LockInSettings
   return {
     ...DEFAULT_SETTINGS,
     ...raw,
+    skipOpenedTweets: raw.skipOpenedTweets === true,
+    onboarded: raw.onboarded !== false,
+    strength: raw.strength === 'relaxed' || raw.strength === 'strict' ? raw.strength : 'balanced',
+    sites: { twitter: raw.sites?.twitter !== false, reddit: raw.sites?.reddit !== false },
+    feedbackRevision: raw.feedbackRevision ?? 0,
     noiseTopics: Array.isArray(raw.noiseTopics) ? raw.noiseTopics : [],
     // This build has one reviewed English model; legacy URLs/language switches
     // must not silently load a different checkpoint or pretend to route languages.
@@ -59,7 +64,12 @@ function mergeSettings(raw: Partial<LockInSettings> | undefined): LockInSettings
 export async function getSettings(): Promise<LockInSettings> {
   if (!hasChromeStorage()) return structuredClone(memorySettings);
   const res = await chrome.storage.local.get(SETTINGS_KEY);
-  return mergeSettings(res[SETTINGS_KEY] as Partial<LockInSettings> | undefined);
+  return mergeSettings((res[SETTINGS_KEY] ?? { onboarded: false, enabled: false }) as Partial<LockInSettings>);
+}
+
+export async function hasSavedSettings(): Promise<boolean> {
+  const stored = await chrome.storage.local.get(SETTINGS_KEY);
+  return stored[SETTINGS_KEY] !== undefined;
 }
 
 export async function saveSettings(next: LockInSettings): Promise<void> {

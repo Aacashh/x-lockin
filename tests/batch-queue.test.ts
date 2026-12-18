@@ -33,6 +33,82 @@ beforeEach(() => {
 afterEach(() => { queue.destroy(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('Feed work scheduling', () => {
+  it('restores opened X posts and replies, discards stale results, and filters again on back navigation', async () => {
+    queue.updateSettings({ ...DEFAULT_SETTINGS, skipOpenedTweets: true });
+    queue.resume();
+    const job = deferred();
+    send.mockReturnValueOnce(job.promise).mockResolvedValue({ ok: true, decisions: [decision, decision] });
+    const first = tweet('1');
+    const reply = tweet('2');
+    queue.observePost(first);
+    queue.observePost(reply);
+    await vi.advanceTimersByTimeAsync(30);
+    history.replaceState({}, '', '/author/status/1');
+    queue.refreshRoute();
+    job.resolve({ ok: true, decisions: [{ ...decision, verdict: 'filter' }, decision] });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(first.hasAttribute('data-x-lockin-id')).toBe(false);
+    expect(reply.hasAttribute('data-x-lockin-id')).toBe(false);
+    expect(send).toHaveBeenCalledTimes(1);
+    history.replaceState({}, '', '/home');
+    queue.refreshRoute();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(first.dataset.xLockinState).toBe('kept');
+  });
+
+  it('clears existing pills on opening a status and retains filtering when the option is off', async () => {
+    send.mockResolvedValue({ ok: true, decisions: [{ ...decision, verdict: 'filter' }] });
+    const el = tweet('1');
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(el.querySelector('.x-lockin-btn-peek')).toBeTruthy();
+    history.replaceState({}, '', '/i/web/status/1/photo/1');
+    queue.refreshRoute();
+    expect(el.dataset.xLockinState).toBe('filtered');
+    queue.updateSettings({ ...DEFAULT_SETTINGS, skipOpenedTweets: true });
+    queue.resume();
+    expect(el.hasAttribute('data-x-lockin-state')).toBe(false);
+    expect(el.querySelector('.x-lockin-ui')).toBeNull();
+    history.replaceState({}, '', '/home');
+  });
+  it('restores Peek from cache after the site replaces native children', async () => {
+    send.mockResolvedValue({ ok: true, decisions: [{ ...decision, verdict: 'filter' }] });
+    const el = tweet('1');
+    const original = el.innerHTML;
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(el.querySelector('.x-lockin-btn-peek')).toBeTruthy();
+    el.innerHTML = original;
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(el.querySelector('.x-lockin-btn-peek')).toBeTruthy();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+  it('ignores changing absolute status timestamps in the model input and cache key', async () => {
+    send.mockResolvedValue({ ok: true, decisions: [decision] });
+    const el = tweet('1');
+    const link = el.querySelector('a')!;
+    link.href = 'https://x.com/author/status/1';
+    link.textContent = '5m';
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    link.textContent = '6m';
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0][0].states[0].external_link).toBeUndefined();
+  });
+  it('retries missing results without reclassifying successful posts', async () => {
+    send.mockResolvedValueOnce({ ok: true, decisions: [decision, null] })
+      .mockResolvedValueOnce({ ok: true, decisions: [decision] });
+    queue.observePost(tweet('1'));
+    const second = tweet('2');
+    queue.observePost(second);
+    await vi.advanceTimersByTimeAsync(3200);
+    expect(second.dataset.xLockinState).toBe('kept');
+    expect(send.mock.calls[1][0].states).toHaveLength(1);
+  });
   it('serializes 24 nearby posts into batches of at most eight', async () => {
     const jobs = [deferred(), deferred(), deferred()];
     jobs.forEach((job) => send.mockReturnValueOnce(job.promise));
@@ -99,6 +175,30 @@ describe('Feed work scheduling', () => {
     queue.observePost(el);
     await vi.advanceTimersByTimeAsync(100);
     expect(send).toHaveBeenCalledTimes(2);
+  });
+  it('reclassifies a changed post that stays inside the observer without a second intersection event', async () => {
+    queue.destroy();
+    vi.stubGlobal('IntersectionObserver', class {
+      private readonly watched = new Set<Element>();
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+      observe(element: Element) {
+        if (this.watched.has(element)) return;
+        this.watched.add(element);
+        this.callback([{ isIntersecting: true, target: element }] as IntersectionObserverEntry[], this as unknown as IntersectionObserver);
+      }
+      unobserve(element: Element) { this.watched.delete(element); }
+      disconnect() { this.watched.clear(); }
+    });
+    queue = new BatchInferenceQueue(new TwitterAdapter(), DEFAULT_SETTINGS);
+    send.mockResolvedValue({ ok: true, decisions: [decision] });
+    const el = tweet('1');
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    el.querySelector('[data-testid="tweetText"]')!.textContent = 'An edit made to the original text';
+    queue.observePost(el);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(el.dataset.xLockinState).toBe('kept');
   });
   it('never applies an old result to a recycled node', async () => {
     const job = deferred();

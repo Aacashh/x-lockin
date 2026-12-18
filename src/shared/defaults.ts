@@ -3,6 +3,7 @@
 import type { ChoiceQuestion, NoulQuestion, QuestionsMap, ScoreQuestion } from '../laya/types';
 import { MODEL_BASE_URL } from '../laya/model-spec';
 import type { Topic } from './topics';
+import type { FeedSite, Strength } from './feed';
 
 export type CategoryAction = 'show' | 'collapse' | 'off';
 
@@ -51,6 +52,13 @@ export interface ScoreWeights {
 
 export interface LockInSettings {
   readonly enabled: boolean;
+  readonly onboarded?: boolean;
+  readonly strength?: Strength;
+  readonly sites?: Record<FeedSite, boolean>;
+  /** Leave X status pages and their replies unfiltered. */
+  readonly skipOpenedTweets: boolean;
+  readonly feedbackRevision?: number;
+  readonly feedbackResetRevision?: number;
   readonly topics?: Topic[];
   readonly noiseTopics: Topic[];
   /** Reserved for a future multilingual checkpoint; this build uses English Laya. */
@@ -195,6 +203,7 @@ export const STRICTNESS_PRESETS: Record<
 };
 
 export const DEFAULT_SETTINGS: LockInSettings = {
+  skipOpenedTweets: false,
   noiseTopics: [],
   enabled: true,
   multilingual: false,
